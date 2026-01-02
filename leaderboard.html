@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Leaderboard</h1>
+        
+        <div class="leaderboard-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Wins</th>
+                        <th>Losses</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <!-- Rows will be populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="controls">
+            <button id="playBtn">Play Game</button>
+            <button id="logoutBtn" style="background-color: #dc3545;">Change Player</button>
+        </div>
+    </div>
+
+    <script>
+        const leaderboardBody = document.getElementById('leaderboardBody');
+        const playBtn = document.getElementById('playBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        function loadLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('ticTacToeLeaderboard')) || [];
+            
+            // Sort by wins (descending)
+            leaderboard.sort((a, b) => b.wins - a.wins);
+
+            leaderboardBody.innerHTML = leaderboard.map((player, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${player.name}</td>
+                    <td>${player.wins}</td>
+                    <td>${player.losses}</td>
+                </tr>
+            `).join('');
+        }
+
+        playBtn.addEventListener('click', () => {
+            window.location.href = 'game.html';
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        });
+
+        loadLeaderboard();
+    </script>
+</body>
+</html>

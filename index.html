@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="red-box">
+            <h2>Enter Your Name</h2>
+            <input type="text" id="username" placeholder="Player Name" required>
+            <button id="loginBtn">Enter Game</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            if (username.trim()) {
+                localStorage.setItem('currentUser', username);
+                
+                // Initialize leaderboard if not exists
+                let leaderboard = JSON.parse(localStorage.getItem('ticTacToeLeaderboard')) || [];
+                const existingPlayer = leaderboard.find(p => p.name === username);
+                
+                if (!existingPlayer) {
+                    leaderboard.push({ name: username, wins: 0, losses: 0 });
+                    localStorage.setItem('ticTacToeLeaderboard', JSON.stringify(leaderboard));
+                }
+
+                window.location.href = 'leaderboard.html';
+            } else {
+                alert('Please enter a name');
+            }
+        });
+    </script>
+</body>
+</html>
